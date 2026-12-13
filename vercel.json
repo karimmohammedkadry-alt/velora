@@ -1,12 +1,16 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/store", "destination": "/Store/index.html" },
-    { "source": "/dashboard", "destination": "/Dashboard/index.html" },
-    { "source": "/dashboard/overview", "destination": "/Dashboard/overview.html" },
-    { "source": "/dashboard/sales", "destination": "/Dashboard/sales.html" },
-    { "source": "/dashboard/inventory", "destination": "/Dashboard/inventory.html" },
-    { "source": "/dashboard/alerts", "destination": "/Dashboard/alerts.html" }
+  "version": 2,
+  "builds": [
+    { "src": "**/*", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "^/$", "dest": "/Store/index.html" },
+    { "src": "^/store/?$", "dest": "/Store/index.html" },
+    { "src": "^/dashboard/?$", "dest": "/Dashboard/index.html" },
+    { "src": "^/dashboard/overview/?$", "dest": "/Dashboard/overview.html" },
+    { "src": "^/dashboard/sales/?$", "dest": "/Dashboard/sales.html" },
+    { "src": "^/dashboard/inventory/?$", "dest": "/Dashboard/inventory.html" },
+    { "src": "^/dashboard/alerts/?$", "dest": "/Dashboard/alerts.html" },
+    { "src": "^/(.*)$", "dest": "/$1" }
   ]
 }
