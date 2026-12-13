@@ -5,13 +5,13 @@
   <meta name="theme-color" content="#0d0e10"><title>VELORA | المبيعات اليومية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="/Dashboard/css/dashboard.css">
 </head>
 <body data-default-tab="sales">
   <div id="loading-screen" class="loading-screen"><span class="spinner"></span><p>جاري تحميل VELORA...</p></div>
   <section id="login-screen" class="login-screen hidden">
     <form id="login-form" class="login-card">
-      <img src="assets/velora-logo.jpeg" alt="VELORA Men's Fashion Store" class="login-logo">
+      <img src="/Dashboard/assets/velora-logo.jpeg" alt="VELORA Men's Fashion Store" class="login-logo">
       <p class="eyebrow">VELORA MANAGEMENT</p><h1 id="login-title">تسجيل الدخول للوحة الإدارة</h1>
       <p class="muted" id="login-description">أدخل بيانات الدخول لإدارة المبيعات والمخزون</p>
       <div id="setup-fields" class="hidden">
@@ -25,7 +25,7 @@
   </section>
   <div id="app-shell" class="app-shell hidden">
     <aside class="sidebar" id="sidebar">
-      <div class="brand"><img src="assets/velora-logo.jpeg" alt="VELORA"><div><strong>VELORA</strong><small>ADMIN WORKSPACE</small></div><button class="icon-btn mobile-close" id="close-sidebar" aria-label="إغلاق القائمة">×</button></div>
+      <div class="brand"><img src="/Dashboard/assets/velora-logo.jpeg" alt="VELORA"><div><strong>VELORA</strong><small>ADMIN WORKSPACE</small></div><button class="icon-btn mobile-close" id="close-sidebar" aria-label="إغلاق القائمة">×</button></div>
       <div class="side-caption">إدارة المتجر</div>
       <nav class="side-nav" aria-label="القائمة الرئيسية">
         <button class="nav-item active" data-tab="overview"><span>◫</span>نظرة عامة</button>
@@ -42,6 +42,6 @@
   </div>
   <div id="modal-root"></div><div id="toast" class="toast" role="status"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase-config.js"></script>
-  <script src="js/dashboard.js" defer></script>
+  <script src="/Dashboard/js/supabase-config.js"></script>
+  <script src="/Dashboard/js/dashboard.js" defer></script>
 </body></html>
