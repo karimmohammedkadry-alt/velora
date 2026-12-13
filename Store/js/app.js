@@ -5,7 +5,7 @@
   const products = window.VELORA_PRODUCTS || [];
   const state = {category:'all',query:'',sort:'newest',cart:[],wishlist:[],activeProduct:null,selectedSize:'L',selectedColor:0,toastTimer:null};
   const money = n => `${Number(n).toLocaleString('en-US')} ج.م`;
-  const image = file => `assets/images/${file}`;
+  const image = file => `/Store/assets/images/${file}`;
   const toast = msg => { const el=$('#toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(state.toastTimer); state.toastTimer=setTimeout(()=>el.classList.remove('show'),2600); };
   const productById = id => products.find(p=>p.id===id);
   function renderProducts(){
