@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "VELORA Workspace",
+  "version": "1.0.0",
+  "identifier": "com.codex.velora.workspace",
+  "build": {
+    "beforeDevCommand": "node scripts/dev-server.mjs",
+    "devUrl": "http://localhost:3000",
+    "frontendDist": ".."
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "VELORA Workspace",
+        "width": 1440,
+        "height": 920,
+        "minWidth": 1024,
+        "minHeight": 700,
+        "center": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' asset: http://asset.localhost http://localhost:3000; img-src 'self' asset: http://asset.localhost data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src ipc: http://ipc.localhost http://localhost:3000 https://sxosvqqfiuggxcpgfmcr.supabase.co wss://sxosvqqfiuggxcpgfmcr.supabase.co; script-src 'self' https://cdn.jsdelivr.net"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "category": "Business",
+    "shortDescription": "VELORA Store and Management Workspace",
+    "longDescription": "Desktop workspace for the VELORA fashion store and management dashboard."
+  }
+}

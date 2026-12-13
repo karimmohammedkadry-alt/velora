@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/store", "destination": "/Store/index.html" },
+    { "source": "/dashboard", "destination": "/Dashboard/index.html" },
+    { "source": "/dashboard/overview", "destination": "/Dashboard/overview.html" },
+    { "source": "/dashboard/sales", "destination": "/Dashboard/sales.html" },
+    { "source": "/dashboard/inventory", "destination": "/Dashboard/inventory.html" },
+    { "source": "/dashboard/alerts", "destination": "/Dashboard/alerts.html" }
+  ]
+}

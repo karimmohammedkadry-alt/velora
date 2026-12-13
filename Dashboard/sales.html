@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e10"><title>VELORA | المبيعات اليومية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-default-tab="sales">
+  <div id="loading-screen" class="loading-screen"><span class="spinner"></span><p>جاري تحميل VELORA...</p></div>
+  <section id="login-screen" class="login-screen hidden">
+    <form id="login-form" class="login-card">
+      <img src="assets/velora-logo.jpeg" alt="VELORA Men's Fashion Store" class="login-logo">
+      <p class="eyebrow">VELORA MANAGEMENT</p><h1 id="login-title">تسجيل الدخول للوحة الإدارة</h1>
+      <p class="muted" id="login-description">أدخل بيانات الدخول لإدارة المبيعات والمخزون</p>
+      <div id="setup-fields" class="hidden">
+        <label>اسم المدير<input id="admin-name" autocomplete="name" placeholder="اسم المدير"></label>
+        <label>تأكيد كلمة المرور<input id="confirm-password" type="password" autocomplete="new-password"></label>
+      </div>
+      <label id="email-field">البريد الإلكتروني<input id="admin-email" type="email" dir="ltr" autocomplete="username" placeholder="admin@velora.store"></label>
+      <label id="password-label">كلمة المرور<input id="admin-password" type="password" dir="ltr" autocomplete="current-password" required></label>
+      <p id="login-error" class="error-text" role="alert"></p><button id="login-submit" class="btn btn-dark btn-full" type="submit">دخول إلى لوحة الإدارة</button><button id="toggle-signup" class="side-action" type="button">إنشاء حساب المدير لأول مرة</button>
+    </form>
+  </section>
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><img src="assets/velora-logo.jpeg" alt="VELORA"><div><strong>VELORA</strong><small>ADMIN WORKSPACE</small></div><button class="icon-btn mobile-close" id="close-sidebar" aria-label="إغلاق القائمة">×</button></div>
+      <div class="side-caption">إدارة المتجر</div>
+      <nav class="side-nav" aria-label="القائمة الرئيسية">
+        <button class="nav-item active" data-tab="overview"><span>◫</span>نظرة عامة</button>
+        <button class="nav-item" data-tab="sales"><span>▤</span>المبيعات اليومية</button>
+        <button class="nav-item" data-tab="inventory"><span>▦</span>إدارة المخزون</button>
+        <button class="nav-item" data-tab="alerts"><span>⚑</span>تنبيهات النواقص <b id="alert-count" class="nav-count">0</b></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="admin-info"><span class="avatar">V</span><div><strong id="admin-display-name">مدير المتجر</strong><small id="admin-display-email"></small></div></div><button id="reset-data" class="side-action">تصفير بيانات المتجر</button><button id="logout-btn" class="side-action logout">تسجيل الخروج</button></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="topbar-title"><button id="open-sidebar" class="icon-btn mobile-open" aria-label="فتح القائمة">☰</button><span class="brand-word">VELORA</span><span class="slash">/</span><h1 id="page-title">نظرة عامة</h1></div><div class="top-actions"><button id="add-product-top" class="btn btn-light">＋ إضافة موديل</button><button id="new-sale-top" class="btn btn-dark">＋ تسجيل بيع</button></div></header>
+      <main id="main-content" class="main-content" aria-live="polite"></main>
+    </div>
+  </div>
+  <div id="modal-root"></div><div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/dashboard.js" defer></script>
+</body></html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="VELORA — ستريت وير شبابي. هوديز وسويتبانتس بخامات ثقيلة وقصّات عصرية.">
+  <title>VELORA — ستريت وير شبابي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-label="جاري تحميل متجر VELORA">
+    <img src="assets/brand/WhatsApp_Image_2026-12-06_at_5.48.42_PM_d9f293d9.jpeg" alt="شعار VELORA">
+    <strong>VELORA</strong><span>ستريت وير شبابي · أحدث الصيحات</span>
+    <div class="loader-line"><i></i></div>
+    <button class="btn btn-light" id="skipLoader">دخول فوري للمتجر</button>
+  </div>
+
+  <div class="announcement">تشكيلة الشتاء 2026 — خصم 10% على أول طلب · شحن مجاني للطلبات فوق 2,500 ج.م</div>
+  <header class="site-header">
+    <button class="icon-btn mobile-menu-btn" id="menuToggle" aria-label="فتح القائمة">☰</button>
+    <a class="wordmark" href="#top">VELORA</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#collection">التشكيلة</a><a href="#shop-the-look">تسوّق الإطلالة</a><a href="#tracking">تتبع الطلب</a><a href="#loyalty">المكافآت والهدايا</a><a href="#magazine">مجلة فيلورا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="wishlistJump" aria-label="المفضلة">♡ <span id="wishCount">0</span></button>
+      <button class="btn btn-dark bag-button" id="openCart">الحقيبة <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="brand-lockup"><img src="assets/brand/WhatsApp_Image_2026-12-06_at_5.48.42_PM_d9f293d9.jpeg" alt="شعار VELORA"><div><b>تشكيلة الشتاء الشبابية 2026</b><small>هوديز 500 جرام · زيب هودي · سويتبانتس وايد ليج وكارجو</small></div></div>
+        <p class="eyebrow">THE NEW STREETWEAR STANDARD</p>
+        <h1>ستايلك مش محتاج<br><em>مجهود زيادة.</em></h1>
+        <p class="hero-description">هوديز وسويتبانتس شبابية بقصّات أوفرسايز عصرية، وخامات قطن ثقيل تجمع بين الراحة والحضور.</p>
+        <div class="hero-offers"><span>خصم 10% على أول طلب</span><span>خصم 15% عند شراء قطعتين فأكثر</span><span id="flashTimer">الفلاش سيل لفترة محدودة</span></div>
+        <div class="hero-buttons"><a class="btn btn-dark" href="#collection">تسوّق التشكيلة ↙</a><a class="btn btn-outline" href="#shop-the-look">اكتشف الإطلالة الكاملة</a></div>
+        <div class="hero-proof"><span>01 / جودة الخامة</span><span>02 / قصّات مدروسة</span><span>03 / تفاصيل تفرق</span></div>
+      </div>
+      <div class="hero-visual"><img src="assets/images/velora_streetwear_hero_1796573224067.jpg" alt="حملة VELORA لأزياء الستريت وير"><div class="image-stamp">VELORA<br><small>WINTER / 26</small></div></div>
+    </section>
+
+    <section class="ticker"><div>BUILT FOR EVERYDAY <b>✳</b> MADE TO STAND OUT <b>✳</b> VELORA STREETWEAR <b>✳</b> BUILT FOR EVERYDAY <b>✳</b> MADE TO STAND OUT <b>✳</b></div></section>
+
+    <section class="section-wrap collection" id="collection">
+      <div class="section-heading"><div><p class="eyebrow">THE COLLECTION / 2026</p><h2>اختار القطعة اللي <em>تشبهك.</em></h2><p>قطع أساسية بتفاصيل مختلفة، معمولة عشان تكمل معاك.</p></div><span class="collection-count" id="productCount">06 PRODUCTS</span></div>
+      <div class="catalog-toolbar">
+        <label class="search-box"><span>⌕</span><input id="productSearch" type="search" placeholder="دوّر على القطعة اللي في بالك" aria-label="ابحث عن منتج"></label>
+        <div class="filters" id="categoryFilters"><button class="filter active" data-category="all">الكل</button><button class="filter" data-category="hoodies">هوديز</button><button class="filter" data-category="sweatpants">سويتبانتس</button></div>
+        <select id="sortProducts" aria-label="ترتيب المنتجات"><option value="newest">الأحدث</option><option value="popular">الأكثر مبيعاً</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option></select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state hidden" id="emptyProducts">مفيش منتجات مطابقة للبحث الحالي.</p>
+    </section>
+
+    <section class="look-section" id="shop-the-look">
+      <div class="section-wrap look-layout"><div class="look-image"><img src="assets/images/hero_velora_campaign_1796572546761.jpg" alt="إطلالة VELORA متكاملة"><span>THE FULL LOOK / 01</span></div><div class="look-copy"><p class="eyebrow">CURATED FOR YOU</p><h2>مش مجرد قطعة.<br><em>دي إطلالة كاملة.</em></h2><p>نسّق الهودي مع السويتبانتس المناسب وخلي التفاصيل تشتغل لصالحك. اختار القطع والمقاسات بنفسك.</p><div class="look-products" id="lookProducts"></div><button class="btn btn-dark" id="addLook">أضف الإطلالة للحقيبة</button></div></div>
+    </section>
+
+    <section class="benefits section-wrap" id="loyalty">
+      <div class="section-heading"><div><p class="eyebrow">MORE THAN SHOPPING</p><h2>كل طلب ليه <em>ميزة.</em></h2></div></div>
+      <div class="benefit-grid"><article><span>01</span><h3>نقاط الولاء</h3><p>اجمع نقاط مع كل طلب واستخدمها كخصم في مشترياتك القادمة.</p><b id="loyaltyPoints">650 نقطة متاحة</b></article><article><span>02</span><h3>خصم أول طلب</h3><p>ابدأ تجربتك مع VELORA بخصم 10% على أول أوردر.</p><b>WELCOME10</b></article><article><span>03</span><h3>بطاقات الهدايا</h3><p>هدية عملية للي ذوقهم صعب يتوصف — اختار القيمة وسيب الباقي علينا.</p><button class="text-link" id="giftCardBtn">استكشف بطاقات الهدايا ↙</button></article></div>
+    </section>
+
+    <section class="tracking-section" id="tracking"><div class="section-wrap tracking-layout"><div><p class="eyebrow">YOUR ORDER, YOUR WAY</p><h2>طلبك فين؟<br><em>اعرف كل خطوة.</em></h2><p>اكتب رقم الطلب وتابع حالة الشحنة. ولو محتاج مساعدة فريقنا جاهز.</p><a class="btn btn-outline" href="https://wa.me/201005550192" target="_blank" rel="noreferrer">تواصل عبر واتساب</a></div><form id="trackingForm" class="tracking-card"><label for="orderId">رقم الطلب</label><input id="orderId" placeholder="مثال: VLR-2026-4810" required><button class="btn btn-dark" type="submit">تتبع الطلب</button><div id="trackingResult" class="tracking-result" aria-live="polite">أدخل رقم الطلب لعرض آخر تحديث.</div></form></div></section>
+
+    <section class="magazine section-wrap" id="magazine"><div class="section-heading"><div><p class="eyebrow">THE VELORA JOURNAL</p><h2>ستايل له <em>حكاية.</em></h2><p>ملاحظات صغيرة عن الخامات والتنسيق والتفاصيل.</p></div></div><div class="journal-grid"><article><img src="assets/images/product_heavy_hoodie_1796573224107.jpg" alt="هودي أسود ثقيل"><small>FABRIC NOTES · 04 MIN</small><h3>ليه وزن القماش بيفرق في الهودي؟</h3><p>دليل سريع لفهم GSM واختيار الخامة المناسبة.</p></article><article><img src="assets/images/product_cargo_sweatpants_1796573225340.jpg" alt="سويتبانتس كارجو"><small>STYLE GUIDE · 03 MIN</small><h3>٣ طرق لتنسيق السويتبانتس الواسع</h3><p>إطلالة بسيطة، متوازنة، ومن غير تكلف.</p></article><article><img src="assets/images/product_zip_hoodie_olive_1796573225914.jpg" alt="زيب هودي زيتوني"><small>THE DETAILS · 02 MIN</small><h3>التفاصيل الصغيرة تصنع الفرق</h3><p>من السحّاب للقصة، كل تفصيلة ليها سبب.</p></article></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap footer-main"><div><a class="wordmark footer-wordmark" href="#top">VELORA</a><p>براند شبابي متخصص في الهوديز والسويتبانتس بخامات ثقيلة وتصميم ستريت وير عصري.</p><small>InstaPay · المحافظ الإلكترونية</small></div><div class="footer-links"><a href="#collection">التشكيلة</a><a href="#tracking">تتبع الطلب</a><button data-policy="about">عن VELORA</button><button data-policy="returns">الاسترجاع والاستبدال</button><button data-policy="privacy">الخصوصية</button><button data-policy="contact">تواصل معنا</button></div></div><div class="footer-bottom">© 2026 VELORA Streetwear. جميع الحقوق محفوظة.</div></footer>
+
+  <div class="overlay" id="cartOverlay"></div><aside class="drawer" id="cartDrawer" aria-label="حقيبة التسوق"><div class="drawer-head"><div><small>YOUR SELECTION</small><h2>حقيبة التسوق <span id="drawerCount">(0)</span></h2></div><button class="icon-btn" data-close-cart aria-label="إغلاق">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-summary"><div><span>الإجمالي الفرعي</span><b id="cartSubtotal">0 ج.م</b></div><div><span>الشحن</span><b id="shippingCost">يُحسب لاحقاً</b></div><div class="total-row"><span>الإجمالي</span><b id="cartTotal">0 ج.م</b></div><button class="btn btn-dark full-width" id="checkoutBtn">إتمام الطلب</button><small>الدفع عبر InstaPay أو المحفظة الإلكترونية عند تأكيد الطلب.</small></div></aside>
+
+  <div class="modal-backdrop" id="productModal"><section class="modal product-modal"><button class="modal-close" data-close-modal aria-label="إغلاق">✕</button><div id="productModalContent"></div></section></div>
+  <div class="modal-backdrop" id="checkoutModal"><section class="modal checkout-modal"><button class="modal-close" data-close-modal aria-label="إغلاق">✕</button><p class="eyebrow">ALMOST YOURS</p><h2>كمّل بيانات الطلب.</h2><form id="checkoutForm" class="form-grid"><label>الاسم بالكامل<input name="name" required autocomplete="name"></label><label>رقم الموبايل<input name="phone" required inputmode="tel" autocomplete="tel"></label><label>المحافظة / المدينة<input name="city" required></label><label class="span-2">العنوان بالتفصيل<textarea name="address" required rows="2"></textarea></label><label>طريقة الدفع<select name="payment" required><option value="instapay">InstaPay</option><option value="wallet">محفظة إلكترونية</option></select></label><label>رقم مرجع التحويل<input name="paymentRef" required></label><label class="span-2">صورة إيصال التحويل<input type="file" name="receipt" accept="image/*"></label><div class="span-2 checkout-note">دي واجهة Frontend مبدئية: إنشاء الطلب ورفع الإيصال هيتم تفعيله بعد ربط Supabase.</div><button class="btn btn-dark span-2" type="submit">تأكيد بيانات الطلب</button></form></section></div>
+  <div class="modal-backdrop" id="policyModal"><section class="modal"><button class="modal-close" data-close-modal aria-label="إغلاق">✕</button><div id="policyContent"></div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <button class="support-button" id="supportToggle">محتاج مساعدة؟</button><div class="support-panel hidden" id="supportPanel"><div class="support-head">مساعد VELORA <button id="supportClose">✕</button></div><p>أهلاً بيك! تقدر تسألنا عن المقاسات أو الطلبات أو الدفع.</p><a href="https://wa.me/201005550192" target="_blank" rel="noreferrer" class="btn btn-dark full-width">ابدأ محادثة واتساب</a></div>
+</body>
+</html>
