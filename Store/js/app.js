@@ -24,7 +24,17 @@
     $$('[data-color]').forEach(b=>b.addEventListener('click',()=>{state.selectedColor=Number(b.dataset.color);renderProductModal()}));
     $('#modalAddCart').addEventListener('click',()=>addToCart(p,state.selectedSize,state.selectedColor));
   }
-  function addToCart(p,size,colorIndex){if(!p.stock[size]){toast(`المقاس ${size} غير متاح حالياً`);return;}const color=p.colors[colorIndex];const key=`${p.id}-${size}-${color.id}`;const found=state.cart.find(x=>x.key===key);if(found)found.qty++;else state.cart.push({key,id:p.id,size,colorIndex,qty:1});renderCart();$('#productModal').classList.remove('open');toast('اتضافت القطعة للحقيبة بنجاح');}
+  function flyBagToHeader(){
+    const target=$('#openCart');if(!target)return;
+    const active=document.activeElement;const source=active&&active.getBoundingClientRect?active.getBoundingClientRect():target.getBoundingClientRect();
+    const end=target.getBoundingClientRect();
+    const bag=document.createElement('span');bag.className='flying-bag';bag.textContent='🛍️';
+    bag.style.left=(source.left+source.width/2-18)+'px';bag.style.top=(source.top+source.height/2-18)+'px';document.body.appendChild(bag);
+    const dx=end.left+end.width/2-(source.left+source.width/2),dy=end.top+end.height/2-(source.top+source.height/2);
+    const animation=bag.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},{transform:'translate('+dx*.55+'px,'+(dy*.55-75)+'px) scale(1.25) rotate(-16deg)',opacity:1,offset:.58},{transform:'translate('+dx+'px,'+dy+'px) scale(.25) rotate(18deg)',opacity:0}],{duration:850,easing:'cubic-bezier(.2,.75,.25,1)'});
+    animation.onfinish=()=>bag.remove();target.classList.remove('bag-arrival');void target.offsetWidth;target.classList.add('bag-arrival');setTimeout(()=>target.classList.remove('bag-arrival'),650);
+  }
+  function addToCart(p,size,colorIndex){if(!p.stock[size]){toast(`المقاس ${size} غير متاح حالياً`);return;}const color=p.colors[colorIndex];const key=`${p.id}-${size}-${color.id}`;const found=state.cart.find(x=>x.key===key);if(found)found.qty++;else state.cart.push({key,id:p.id,size,colorIndex,qty:1});renderCart();flyBagToHeader();$('#productModal').classList.remove('open');toast('اتضافت القطعة للحقيبة بنجاح');}
   function renderCart(){const count=state.cart.reduce((n,x)=>n+x.qty,0),subtotal=state.cart.reduce((n,x)=>n+productById(x.id).price*x.qty,0);$('#cartCount').textContent=count;$('#drawerCount').textContent=`(${count})`;$('#cartSubtotal').textContent=money(subtotal);$('#cartTotal').textContent=money(subtotal);$('#shippingCost').textContent=subtotal===0?'—':'مجاني';$('#cartItems').innerHTML=state.cart.length?state.cart.map(item=>{const p=productById(item.id),c=p.colors[item.colorIndex];return `<div class="cart-row"><img src="${image(c.image)}" alt="${p.name}"><div><h4>${p.name}</h4><p>المقاس: ${item.size} · اللون: ${c.name}</p><b>${money(p.price)}</b><div class="qty-controls"><button data-qty="-1" data-key="${item.key}">−</button><span>${item.qty}</span><button data-qty="1" data-key="${item.key}">+</button></div></div><button class="remove-item" data-remove="${item.key}">حذف</button></div>`}).join(''):'<div class="empty-state">الحقيبة لسه فاضية.<br>اختار القطع اللي عجبتك.</div>';
     $$('[data-qty]').forEach(b=>b.addEventListener('click',()=>{const it=state.cart.find(x=>x.key===b.dataset.key);if(!it)return;it.qty+=Number(b.dataset.qty);if(it.qty<1)state.cart=state.cart.filter(x=>x!==it);renderCart()}));$$('[data-remove]').forEach(b=>b.addEventListener('click',()=>{state.cart=state.cart.filter(x=>x.key!==b.dataset.remove);renderCart()}));
   }
