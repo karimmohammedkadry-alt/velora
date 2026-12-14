@@ -15,9 +15,16 @@
 </head>
 <body>
   <div class="preloader" id="preloader" aria-label="جاري تحميل متجر VELORA">
-    <img src="/Store/assets/brand/WhatsApp_Image_2026-12-06_at_5.48.42_PM_d9f293d9.jpeg" alt="شعار VELORA">
-    <strong>VELORA</strong><span>ستريت وير شبابي · أحدث الصيحات</span>
-    <div class="loader-line"><i></i></div>
+    <div class="preloader-brand">VELORA</div>
+    <span class="preloader-subtitle">EVERYDAY UNIFORM</span>
+    <div class="loader-line" role="progressbar" aria-label="تحميل الصفحة"><i></i></div>
+    <div class="skeleton-preview" aria-hidden="true">
+      <div class="skeleton-top"><i></i><i></i><i></i></div>
+      <div class="skeleton-hero"><i></i><div><b></b><b></b><b></b><b></b></div></div>
+      <div class="skeleton-products"><i></i><i></i><i></i></div>
+    </div>
+    <span class="preloader-caption">بنجهّزلك تجربة VELORA...</span>
+  </div>
     <button class="btn btn-light" id="skipLoader">دخول فوري للمتجر</button>
   </div>
 
@@ -68,7 +75,7 @@
       <div class="benefit-grid"><article><span>01</span><h3>نقاط الولاء</h3><p>اجمع نقاط مع كل طلب واستخدمها كخصم في مشترياتك القادمة.</p><b id="loyaltyPoints">650 نقطة متاحة</b></article><article><span>02</span><h3>خصم أول طلب</h3><p>ابدأ تجربتك مع VELORA بخصم 10% على أول أوردر.</p><b>WELCOME10</b></article><article><span>03</span><h3>بطاقات الهدايا</h3><p>هدية عملية للي ذوقهم صعب يتوصف — اختار القيمة وسيب الباقي علينا.</p><button class="text-link" id="giftCardBtn">استكشف بطاقات الهدايا ↙</button></article></div>
     </section>
 
-    <section class="tracking-section" id="tracking"><div class="section-wrap tracking-layout"><div><p class="eyebrow">YOUR ORDER, YOUR WAY</p><h2>طلبك فين؟<br><em>اعرف كل خطوة.</em></h2><p>اكتب رقم الطلب وتابع حالة الشحنة. ولو محتاج مساعدة فريقنا جاهز.</p><a class="btn btn-outline" href="https://wa.me/201005550192" target="_blank" rel="noreferrer">تواصل عبر واتساب</a></div><form id="trackingForm" class="tracking-card"><label for="orderId">رقم الطلب</label><input id="orderId" placeholder="مثال: VLR-2026-4810" required><button class="btn btn-dark" type="submit">تتبع الطلب</button><div id="trackingResult" class="tracking-result" aria-live="polite">أدخل رقم الطلب لعرض آخر تحديث.</div></form></div></section>
+    <section class="tracking-section" id="tracking"><div class="section-wrap tracking-layout"><div><p class="eyebrow">YOUR ORDER, YOUR WAY</p><h2>طلبك فين؟<br><em>اعرف كل خطوة.</em></h2><p>اكتب رقم الطلب وتابع حالة الشحنة. ولو محتاج مساعدة فريقنا جاهز.</p><a class="btn btn-outline" href="https://wa.me/201125093884" target="_blank" rel="noreferrer">تواصل عبر واتساب</a></div><form id="trackingForm" class="tracking-card"><label for="orderId">رقم الطلب</label><input id="orderId" placeholder="مثال: VLR-2026-4810" required><button class="btn btn-dark" type="submit">تتبع الطلب</button><div id="trackingResult" class="tracking-result" aria-live="polite">أدخل رقم الطلب لعرض آخر تحديث.</div></form></div></section>
 
     <section class="magazine section-wrap" id="magazine"><div class="section-heading"><div><p class="eyebrow">THE VELORA JOURNAL</p><h2>ستايل له <em>حكاية.</em></h2><p>ملاحظات صغيرة عن الخامات والتنسيق والتفاصيل.</p></div></div><div class="journal-grid"><article><img src="/Store/assets/images/product_heavy_hoodie_1796573224107.jpg" alt="هودي أسود ثقيل"><small>FABRIC NOTES · 04 MIN</small><h3>ليه وزن القماش بيفرق في الهودي؟</h3><p>دليل سريع لفهم GSM واختيار الخامة المناسبة.</p></article><article><img src="/Store/assets/images/product_cargo_sweatpants_1796573225340.jpg" alt="سويتبانتس كارجو"><small>STYLE GUIDE · 03 MIN</small><h3>٣ طرق لتنسيق السويتبانتس الواسع</h3><p>إطلالة بسيطة، متوازنة، ومن غير تكلف.</p></article><article><img src="/Store/assets/images/product_zip_hoodie_olive_1796573225914.jpg" alt="زيب هودي زيتوني"><small>THE DETAILS · 02 MIN</small><h3>التفاصيل الصغيرة تصنع الفرق</h3><p>من السحّاب للقصة، كل تفصيلة ليها سبب.</p></article></div></section>
   </main>
@@ -81,6 +88,6 @@
   <div class="modal-backdrop" id="checkoutModal"><section class="modal checkout-modal"><button class="modal-close" data-close-modal aria-label="إغلاق">✕</button><p class="eyebrow">ALMOST YOURS</p><h2>كمّل بيانات الطلب.</h2><form id="checkoutForm" class="form-grid"><label>الاسم بالكامل<input name="name" required autocomplete="name"></label><label>رقم الموبايل<input name="phone" required inputmode="tel" autocomplete="tel"></label><label>المحافظة / المدينة<input name="city" required></label><label class="span-2">العنوان بالتفصيل<textarea name="address" required rows="2"></textarea></label><label>طريقة الدفع<select name="payment" required><option value="instapay">InstaPay</option><option value="wallet">محفظة إلكترونية</option></select></label><label class="span-2">ملاحظات إضافية (اختياري)<textarea name="notes" rows="2" placeholder="أي تفاصيل تحب تضيفها للطلب"></textarea></label><div class="span-2 checkout-note">راجع بياناتك واختار طريقة الدفع المناسبة لإتمام طلبك.</div><button class="btn btn-dark span-2" type="submit">تأكيد بيانات الطلب</button></form></section></div>
   <div class="modal-backdrop" id="policyModal"><section class="modal"><button class="modal-close" data-close-modal aria-label="إغلاق">✕</button><div id="policyContent"></div></section></div>
   <div class="toast" id="toast" role="status"></div>
-  <button class="support-button" id="supportToggle">محتاج مساعدة؟</button><div class="support-panel hidden" id="supportPanel"><div class="support-head">مساعد VELORA <button id="supportClose">✕</button></div><p>أهلاً بيك! تقدر تسألنا عن المقاسات أو الطلبات أو الدفع.</p><a href="https://wa.me/201005550192" target="_blank" rel="noreferrer" class="btn btn-dark full-width">ابدأ محادثة واتساب</a></div>
+  <button class="support-button" id="supportToggle">محتاج مساعدة؟</button><div class="support-panel hidden" id="supportPanel"><div class="support-head">مساعد VELORA <button id="supportClose">✕</button></div><p>أهلاً بيك! تقدر تسألنا عن المقاسات أو الطلبات أو الدفع.</p><a href="https://wa.me/201125093884" target="_blank" rel="noreferrer" class="btn btn-dark full-width">ابدأ محادثة واتساب</a></div>
 </body>
 </html>
